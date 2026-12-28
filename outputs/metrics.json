@@ -1,0 +1,350 @@
+{
+  "seed": 42,
+  "documents": 2400,
+  "categories": [
+    "payment_terms",
+    "delivery_delay",
+    "penalty_liability",
+    "termination",
+    "quality_compliance",
+    "routine_admin"
+  ],
+  "random_split": {
+    "train": 1800,
+    "test": 600
+  },
+  "held_out_wording_split": {
+    "train": 1799,
+    "test": 601
+  },
+  "models": {
+    "majority_baseline": {
+      "random_accuracy": 0.1667,
+      "random_macro_f1": 0.0476,
+      "held_out_wording_accuracy": 0.1547,
+      "held_out_wording_macro_f1": 0.0447
+    },
+    "word_tfidf_logreg": {
+      "random_accuracy": 0.9583,
+      "random_macro_f1": 0.9581,
+      "held_out_wording_accuracy": 0.6306,
+      "held_out_wording_macro_f1": 0.6321
+    },
+    "word_char_tfidf_logreg": {
+      "random_accuracy": 0.9567,
+      "random_macro_f1": 0.9565,
+      "held_out_wording_accuracy": 0.7022,
+      "held_out_wording_macro_f1": 0.7017
+    }
+  },
+  "per_class": [
+    {
+      "category": "payment_terms",
+      "precision": 0.9895,
+      "recall": 0.94,
+      "f1": 0.9641,
+      "support": 100
+    },
+    {
+      "category": "delivery_delay",
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1": 0.9756,
+      "support": 100
+    },
+    {
+      "category": "penalty_liability",
+      "precision": 0.9434,
+      "recall": 1.0,
+      "f1": 0.9709,
+      "support": 100
+    },
+    {
+      "category": "termination",
+      "precision": 0.9798,
+      "recall": 0.97,
+      "f1": 0.9749,
+      "support": 100
+    },
+    {
+      "category": "quality_compliance",
+      "precision": 0.949,
+      "recall": 0.93,
+      "f1": 0.9394,
+      "support": 100
+    },
+    {
+      "category": "routine_admin",
+      "precision": 0.9381,
+      "recall": 0.91,
+      "f1": 0.9239,
+      "support": 100
+    }
+  ],
+  "confidence_bins": [
+    {
+      "confidence_bin": "under 50%",
+      "documents": 11,
+      "mean_confidence": 0.4829,
+      "accuracy": 0.4545
+    },
+    {
+      "confidence_bin": "50 to 70%",
+      "documents": 51,
+      "mean_confidence": 0.6003,
+      "accuracy": 0.6471
+    },
+    {
+      "confidence_bin": "70 to 85%",
+      "documents": 45,
+      "mean_confidence": 0.7899,
+      "accuracy": 0.9778
+    },
+    {
+      "confidence_bin": "85 to 95%",
+      "documents": 119,
+      "mean_confidence": 0.9118,
+      "accuracy": 1.0
+    },
+    {
+      "confidence_bin": "95% and over",
+      "documents": 374,
+      "mean_confidence": 0.9816,
+      "accuracy": 1.0
+    }
+  ],
+  "expected_calibration_error": 0.0475,
+  "triage_curve": [
+    {
+      "threshold": 0.5,
+      "auto_routed_share": 0.9817,
+      "auto_routed_accuracy": 0.9677,
+      "manual_share": 0.0183
+    },
+    {
+      "threshold": 0.6,
+      "auto_routed_share": 0.9383,
+      "auto_routed_accuracy": 0.9858,
+      "manual_share": 0.0617
+    },
+    {
+      "threshold": 0.7,
+      "auto_routed_share": 0.8967,
+      "auto_routed_accuracy": 0.9981,
+      "manual_share": 0.1033
+    },
+    {
+      "threshold": 0.8,
+      "auto_routed_share": 0.8583,
+      "auto_routed_accuracy": 1.0,
+      "manual_share": 0.1417
+    },
+    {
+      "threshold": 0.85,
+      "auto_routed_share": 0.8217,
+      "auto_routed_accuracy": 1.0,
+      "manual_share": 0.1783
+    },
+    {
+      "threshold": 0.9,
+      "auto_routed_share": 0.75,
+      "auto_routed_accuracy": 1.0,
+      "manual_share": 0.25
+    },
+    {
+      "threshold": 0.95,
+      "auto_routed_share": 0.6233,
+      "auto_routed_accuracy": 1.0,
+      "manual_share": 0.3767
+    },
+    {
+      "threshold": 0.99,
+      "auto_routed_share": 0.2367,
+      "auto_routed_accuracy": 1.0,
+      "manual_share": 0.7633
+    }
+  ],
+  "accuracy_with_distractor": 0.8252,
+  "accuracy_without_distractor": 1.0,
+  "workload_assumptions": {
+    "documents_per_month": 1200,
+    "manual_minutes_per_document": 6.0,
+    "threshold": 0.7,
+    "auto_routed_share": 0.815,
+    "auto_routed_accuracy": 0.998,
+    "manual_documents_per_month": 222.0,
+    "manual_hours_per_month": 22.2,
+    "hours_if_all_manual": 120.0
+  },
+  "risk_band_counts": {
+    "Medium: reviewer this week": 276,
+    "Low: standard queue": 155,
+    "Routine: auto-file candidate": 110,
+    "High: senior reviewer today": 59
+  },
+  "effective_routing": {
+    "rule": "confidence >= 0.70 and risk score < 65",
+    "auto_routed_share": 0.815,
+    "auto_routed_accuracy": 0.998,
+    "human_review_share": 0.185,
+    "high_risk_sent_to_human": 59
+  },
+  "top_terms": {
+    "payment_terms": [
+      [
+        "payment",
+        4.333
+      ],
+      [
+        "invoice",
+        3.548
+      ],
+      [
+        "the invoice",
+        2.698
+      ],
+      [
+        "matches",
+        1.877
+      ],
+      [
+        "within",
+        1.755
+      ],
+      [
+        "correct",
+        1.696
+      ]
+    ],
+    "delivery_delay": [
+      [
+        "arrival",
+        2.626
+      ],
+      [
+        "has",
+        2.384
+      ],
+      [
+        "delivery",
+        2.244
+      ],
+      [
+        "delayed",
+        2.21
+      ],
+      [
+        "transport",
+        1.897
+      ],
+      [
+        "revised",
+        1.795
+      ]
+    ],
+    "penalty_liability": [
+      [
+        "liability",
+        2.585
+      ],
+      [
+        "penalty",
+        2.533
+      ],
+      [
+        "service",
+        2.266
+      ],
+      [
+        "per",
+        2.147
+      ],
+      [
+        "damages",
+        2.118
+      ],
+      [
+        "000",
+        2.057
+      ]
+    ],
+    "termination": [
+      [
+        "notice",
+        2.727
+      ],
+      [
+        "termination",
+        2.437
+      ],
+      [
+        "terminate",
+        2.371
+      ],
+      [
+        "may",
+        2.181
+      ],
+      [
+        "letter",
+        2.07
+      ],
+      [
+        "may terminate",
+        1.912
+      ]
+    ],
+    "quality_compliance": [
+      [
+        "quality",
+        2.649
+      ],
+      [
+        "evidence",
+        2.419
+      ],
+      [
+        "compliance",
+        2.229
+      ],
+      [
+        "corrective",
+        2.156
+      ],
+      [
+        "corrective action",
+        2.156
+      ],
+      [
+        "must",
+        2.064
+      ]
+    ],
+    "routine_admin": [
+      [
+        "please update",
+        2.288
+      ],
+      [
+        "update",
+        2.288
+      ],
+      [
+        "contact",
+        2.196
+      ],
+      [
+        "list",
+        1.62
+      ],
+      [
+        "update your",
+        1.581
+      ],
+      [
+        "your records",
+        1.581
+      ]
+    ]
+  }
+}
